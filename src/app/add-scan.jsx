@@ -4,6 +4,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router } from 'expo-router';
 
 import BackButton from '../components/BackButton';
+import { colours, styles } from '../styles/styles';
 
 // Screen for adding a new boarding pass via barcode scanning
 export default function AddScan() {
@@ -18,27 +19,27 @@ export default function AddScan() {
     // The user has not granted camera access
     if (!permission.granted) {
         return (
-            <View style={{flex: 1, padding: 20, backgroundColor: "white", marginTop: 16}}>
+            <View style={styles.screen}>
                 <BackButton />
 
-                <Text style={{color: "red", fontSize: 16, marginBottom: 10}}>
+                <Text style={styles.textCentreWarn}>
                     Camera permission required
                 </Text>
 
                 <Button
                     title="Grant Permission"
                     onPress={requestPermission}
-                    color="#24A0ED"
+                    color={colours.buttonEdit}
                 />
             </View>
         );
     }
 
     return (
-        <View style={{flex: 1, padding: 20, backgroundColor: "white", marginTop: 16}}>
+        <View style={styles.screen}>
             <BackButton />
 
-            <Text style={{textAlign: "center", marginBottom: 10}}>
+            <Text style={styles.textCentre}>
                 Scan the barcode on your boarding pass
             </Text>
 
@@ -60,7 +61,7 @@ export default function AddScan() {
             <Button
                 title="Toggle Light"
                 onPress={() => setTorch(torch === false ? true : false)}
-                color="#24A0ED"
+                color={colours.buttonEdit}
             />
         </View>
     );

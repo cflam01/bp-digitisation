@@ -1,6 +1,8 @@
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
 import { router } from 'expo-router';
 
+import { colours, styles } from '../styles/styles';
+
 // Displays a simplified pass card for a single boarding pass on the home screen
 export default function PassCard({pass, editMode, onDelete, onMove, index, numPasses}) {
     return (
@@ -14,7 +16,10 @@ export default function PassCard({pass, editMode, onDelete, onMove, index, numPa
                         onPress={() => onMove(pass.id, -1)}
                     >
                         {/* Grey out the button if the index is 0 */}
-                        <Text style={{fontSize: 22, color: index === 0 ? "#aaaaaa" : "#24A0ED"}}>
+                        <Text style={{
+                            fontSize: 22,
+                            color: index === 0 ? colours.greyedOut : colours.buttonEdit
+                        }}>
                             ▲
                         </Text>
                     </TouchableOpacity>
@@ -26,7 +31,10 @@ export default function PassCard({pass, editMode, onDelete, onMove, index, numPa
                         style={{marginTop: 12}}
                     >
                         {/* Grey out the button if the index is the max value */}
-                        <Text style={{fontSize: 22, color: index === numPasses - 1 ? "#aaaaaa" : "#24A0ED"}}>
+                        <Text style={{
+                            fontSize: 22,
+                            color: index === numPasses - 1 ? colours.greyedOut : colours.buttonEdit
+                        }}>
                             ▼
                         </Text>
                     </TouchableOpacity>
@@ -44,7 +52,7 @@ export default function PassCard({pass, editMode, onDelete, onMove, index, numPa
                             })}
                             style={{marginBottom: 10}}
                         >
-                            <Text style={{color: '#24A0ED', fontWeight: '600'}}>
+                            <Text style={styles.textAsButton}>
                                 Edit
                             </Text>
                         </TouchableOpacity>
@@ -67,7 +75,7 @@ export default function PassCard({pass, editMode, onDelete, onMove, index, numPa
                                 ]
                             );}}
                         >
-                            <Text style={{color: 'red', fontWeight: '600'}}>
+                            <Text style={styles.textAsButtonDestructive}>
                                 Delete
                             </Text>
                         </TouchableOpacity>
@@ -107,7 +115,7 @@ export default function PassCard({pass, editMode, onDelete, onMove, index, numPa
                         router.push({pathname: '/pass-details', params: {id: pass.id}});
                     }}
                 >
-                    <Text style={{color: '#24A0ED', fontWeight: '600'}}>
+                    <Text style={styles.textAsButton}>
                         View Pass Details
                     </Text>
                 </TouchableOpacity>

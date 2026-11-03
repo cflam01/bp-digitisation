@@ -5,6 +5,7 @@ import { useLocalSearchParams, router } from 'expo-router';
 import BackButton from '../components/BackButton';
 import Barcode from '../components/Barcode';
 import { deletePass, getPasses } from '../utils/passStorage';
+import { styles } from '../styles/styles';
 
 // A more detailed pass card screen with barcode
 export default function PassDetails() {
@@ -43,13 +44,13 @@ export default function PassDetails() {
 
     // Handle pass deletion
     const handleDelete = async (id) => {
-        const updated = await deletePass(id);
+        await deletePass(id);
         router.replace("/"); // Return to home screen
     };
 
     return (
         <ScrollView
-            style={{backgroundColor: "white", marginTop: 16}}
+            style={styles.scrollView}
             contentContainerStyle={{padding: 20}}
         >
             <BackButton />
@@ -107,25 +108,18 @@ export default function PassDetails() {
 
             {/* 'Edit Pass' button */}
             <TouchableOpacity
+                style={styles.button2}
                 onPress={() => router.push({
                     pathname: "/customise",
                     params: {id: pass.id}
                 })}
-                style={{
-                    backgroundColor: "#24A0ED",
-                    padding: 16,
-                    borderRadius: 10,
-                    alignItems: "center",
-                    marginTop: 20
-                }}
             >
-                <Text style={{color: "white", fontWeight: "600"}}>
-                    Edit Pass
-                </Text>
+                <Text style={styles.textOnButton}>Edit Pass</Text>
             </TouchableOpacity>
 
             {/* 'Delete Pass' button */}
             <TouchableOpacity
+                style={styles.buttonDestructive}
                 onPress={() => {Alert.alert(
                     "Delete Pass",
                     "Are you sure you want to delete this boarding pass?",
@@ -141,17 +135,8 @@ export default function PassDetails() {
                         }
                     ]
                 );}}
-                style={{
-                    backgroundColor: "red",
-                    padding: 16,
-                    borderRadius: 10,
-                    alignItems: "center",
-                    marginTop: 20
-                }}
             >
-                <Text style={{color: "white", fontWeight: "600"}}>
-                    Delete Pass
-                </Text>
+                <Text style={styles.textOnButton}>Delete Pass</Text>
             </TouchableOpacity>
         </ScrollView>
     );

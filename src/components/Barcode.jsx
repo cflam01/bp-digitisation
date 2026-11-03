@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Dimensions, Image, PixelRatio, Text, View } from 'react-native';
 import bwipjs from '@bwip-js/react-native';
 
+import { styles } from "../styles/styles";
+
 // Generates a barcode image (QR Code, PDF417, Aztec, or Code 128)
 export default function Barcode({value, type="qrcode"}) {
     const [source, setSource] = useState(null); // Stores the generated barcode image
     const [error, setError] = useState(false); // Indicates whether generation failed
+    const [mounted, setMounted] = useState(true);
 
     useEffect(() => {
-        let mounted = true;
-
         // Don't generate barcode if no data
         if (!value) {
             setSource(null);
@@ -25,27 +26,20 @@ export default function Barcode({value, type="qrcode"}) {
             scale: PixelRatio.get(), // Scaling factor for high-DPI devices
             includetext: false
         }).then(result => {
-            if (mounted) { // Only update state if the component is still mounted
-                setSource(result);
-            }
+            if (mounted) setSource(result);
         }).catch(err => {
             console.log(err);
-
-            if (mounted) {
-                setError(true);
-            }
+            if (mounted) setError(true);
         });
 
         // Prevent state updates after the component has unmounted
-        return () => {
-            mounted = false;
-        };
+        return () => setMounted(false);
     }, [value, type]);
 
     // No barcode data given
     if (!value) {
         return (
-            <Text style={{marginBottom: 10, textAlign: "center", color: "red"}}>
+            <Text style={styles.textCentreWarn}>
                 No barcode data
             </Text>
         );
@@ -54,7 +48,7 @@ export default function Barcode({value, type="qrcode"}) {
     // Barcode generation failed
     if (error) {
         return (
-            <Text style={{marginBottom: 10, textAlign: "center", color: "red"}}>
+            <Text style={styles.textCentreWarn}>
                 Unable to generate barcode (barcode data too long?)
             </Text>
         );

@@ -4,6 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 
 import PassCard from '../components/PassCard';
 import { deletePass, getPasses, movePass } from '../utils/passStorage';
+import { colours, styles } from '../styles/styles';
 
 // Home screen
 export default function App() {
@@ -52,7 +53,7 @@ export default function App() {
                     flex: 1,
                     justifyContent: 'center',
                     alignItems: 'center',
-                    backgroundColor: 'white',
+                    backgroundColor: colours.background,
                     marginTop: 16
                 }}
             >
@@ -65,7 +66,7 @@ export default function App() {
     }
 
     return (
-        <View style={{flex: 1, padding: 20, backgroundColor: 'white', marginTop: 16}}>
+        <View style={styles.screen}>
             <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 <Text style={{fontSize: 32, fontWeight: '600', marginBottom: 10}}>
                     My Passes
@@ -80,7 +81,7 @@ export default function App() {
 
                     <TouchableOpacity onPress={() => router.push('/add')}>
                         <Text style={{fontSize: 24}}>
-                            +
+                            Add
                         </Text>
                     </TouchableOpacity>
                 </View>

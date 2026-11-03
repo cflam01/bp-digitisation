@@ -24,6 +24,7 @@ export const createPass = () => ({
 });
 
 // Retrieve all saved boarding passes from local storage
+// AsyncStorage stores strings, so the array is converted to JSON first
 export const getPasses = async () => {
     const json = await AsyncStorage.getItem(KEY);
 
@@ -40,7 +41,6 @@ export const getPasses = async () => {
 
 // Save the entire list of boarding passes to local storage
 export const savePasses = async (passes) => {
-    // AsyncStorage can only store data as strings
     await AsyncStorage.setItem(KEY, JSON.stringify(passes));
 }
 

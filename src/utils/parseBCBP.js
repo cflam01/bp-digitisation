@@ -1,9 +1,25 @@
 /*
+The IATA Bar Coded Boarding Pass (BCBP) standard defines a common format for the information
+encoded within airline boarding pass barcodes. A BCBP string typically contains the passenger's
+name, booking reference (also known as the passenger name record - PNR), origin and destination
+airport codes, airline code, flight number, flight date, cabin class, seat number, and other
+airline-specific data.
+
+Real-world boarding passes often contain inconsistent spacing and formatting between airlines,
+thus requiring some finicky parsing logic. This is where the parseBCBP.js module comes in. This
+module decodes boarding pass data that follows the IATA BCBP format, extracting key information
+and returning it as a structured JavaScript object. This parsing module is designed to handle
+common formatting variations in BCBP such as inconsistent spacing and the occasional absence of
+whitespace between the passenger name and PNR. If the scanned barcode doesn't conform to the
+BCBP standard, the parser simply returns empty values, allowing the app to fall back to manual
+data entry whilst keeping all fields editable by the user.
+
 First iteration of the module was written in Python and converted to JavaScript via CodeConvert:
 https://www.codeconvert.ai/python-to-javascript-converter?id=28eeb79d-c1f7-4475-a12e-eeb23a31504a
 */
 
-var airlines = require("airline-codes"); // For getting an airline name from its airline code
+const airlines = require("airline-codes"); // For getting an airline name from its code
+const airports = require("airport-iata-codes"); // For getting an airport name from its code
 
 // Split the first section: passenger name + PNR
 const splitPassengerAndPNR = (text) => {
@@ -18,9 +34,7 @@ const splitPassengerAndPNR = (text) => {
     }
 
     // In some cases, there could be no whitespace before the PNR
-    if (text.length >= 6) {
-        return [text.slice(0, -6), text.slice(-6)];
-    }
+    if (text.length >= 6) return [text.slice(0, -6), text.slice(-6)];
 
     return [text, ""];
 };
@@ -39,13 +53,51 @@ const julianToDate = (julian) => {
     }
 };
 
+// Convert cabin class code to cabin class name
+const cabinClassName = (code) => {
+    if (!code) return "";
+
+    const cabinClasses = {
+        F: "First",
+        A: "First",
+
+        J: "Business",
+        C: "Business",
+
+        W: "Premium Economy",
+
+        Y: "Economy",
+        B: "Economy",
+        H: "Economy",
+        K: "Economy",
+        M: "Economy",
+        L: "Economy",
+        V: "Economy",
+        S: "Economy",
+        N: "Economy",
+        Q: "Economy",
+        O: "Economy"
+    };
+
+    return cabinClasses[code] || code;
+};
+
+// Convert airport code to a custom string containing the airport name and the code itself
+const airportName = (code) => {
+    try {
+        const airport = airports(code)[0];
+        const airportNameEdited = airport["name"].replace(/ Airport$/, "");
+        return airportNameEdited.replace(/ International$/, "") + " (" + airport["iata_code"] + ")";
+    } catch {
+        return code;
+    }
+};
+
 // The BCBP parser function
 export const parseBCBP = (data) => {
     // If data starts with M followed by any digit,
     // make sure it starts with the passenger name instead
-    if (/^M\d/.test(data)) {
-        data = data.slice(2);
-    }
+    if (/^M\d/.test(data)) data = data.slice(2);
 
     const result = {
         passenger: "",
@@ -84,8 +136,8 @@ export const parseBCBP = (data) => {
 
     result.passenger = passenger;
     result.pnr = pnr;
-    result.from = route[1];
-    result.to = route[2];
+    result.from = airportName(route[1]);
+    result.to = airportName(route[2]);
     result.airline2Letter = route[3];
     result.flightNo = String(parseInt(route[4])); // Convert to int first to remove preceding 0s
 
@@ -111,16 +163,16 @@ export const parseBCBP = (data) => {
 
     /*
     Next, handle Julian day + cabin class + seat number
-    Julian day is 3 digits
+    Julian day is (usually) 1-3 digits
     Cabin class is (usually) a single letter
-    Seat number is (usually) 3 digits plus a letter
+    Seat number is (usually) 1-3 digits plus a letter
     Example: 152Y047A (152nd day of the year, cabin class Y, seat 47A)
     */
-    let jcs = after.match(/^(\d{3})\s*([A-Z])(\d{3})([A-Z])/);
+    let jcs = after.match(/^(\d{1,3})\s*([A-Z])(\d{1,3})([A-Z])/);
 
     if (jcs) {
         result.seat = String(parseInt(jcs[3], 10)) + jcs[4];
-        result.cabin = jcs[2];
+        result.cabin = cabinClassName(jcs[2]); // Cabin class lookup
     } else {
         // When the cabin class is omitted in the string
         jcs = after.match(/^(\d{3})\s+(\d{1,3})([A-Z])/);

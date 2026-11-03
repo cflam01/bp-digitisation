@@ -2,46 +2,30 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { router } from 'expo-router';
 
 import BackButton from '../components/BackButton';
+import { styles } from '../styles/styles';
 
 // Screen for selecting between scanning and entering a barcode
 export default function AddPass() {
     return (
-        <View style={{flex: 1, padding: 20, backgroundColor: "white", marginTop: 16}}>
+        <View style={styles.screen}>
             <BackButton />
 
-            <Text style={{textAlign: "center", marginBottom: 10}}>
-                Add a new boarding pass
-            </Text>
+            <Text style={styles.textCentre}>Add a new boarding pass</Text>
 
             {/* 'Scan Barcode' button; takes you to /add-scan */}
             <TouchableOpacity
                 onPress={() => router.push("/add-scan")}
-                style={{
-                    backgroundColor: "#24A0ED",
-                    padding: 16,
-                    borderRadius: 10,
-                    marginBottom: 18,
-                    alignItems: "center"
-                }}
+                style={styles.button1}
             >
-                <Text style={{color: "white", fontWeight: "600"}}>
-                    Scan Barcode
-                </Text>
+                <Text style={styles.textOnButton}>Scan Barcode</Text>
             </TouchableOpacity>
 
             {/* 'Enter Barcode' button; takes you to /add-manual */}
             <TouchableOpacity
                 onPress={() => router.push("/add-manual")}
-                style={{
-                    backgroundColor: "#24A0ED",
-                    padding: 16,
-                    borderRadius: 10,
-                    alignItems: "center"
-                }}
+                style={styles.button2}
             >
-                <Text style={{color: "white", fontWeight: "600"}}>
-                    Enter Barcode
-                </Text>
+                <Text style={styles.textOnButton}>Enter Barcode</Text>
             </TouchableOpacity>
         </View>
     );

@@ -3,6 +3,7 @@ import { Button, ScrollView, Text, TextInput } from 'react-native';
 import { router } from 'expo-router';
 
 import BackButton from '../components/BackButton';
+import { colours, styles } from '../styles/styles';
 
 // Screen for adding a new boarding pass via manual data entry
 export default function AddManual() {
@@ -10,12 +11,12 @@ export default function AddManual() {
 
     return (
         <ScrollView
-            style={{backgroundColor: "white", marginTop: 16}}
+            style={styles.scrollView}
             contentContainerStyle={{padding: 20}}
         >
             <BackButton />
 
-            <Text style={{textAlign: "center", marginBottom: 10}}>
+            <Text style={styles.textCentre}>
                 Enter the barcode on your boarding pass
             </Text>
 
@@ -23,17 +24,17 @@ export default function AddManual() {
                 value={barcode}
                 onChangeText={setBarcode}
                 placeholder="Barcode Data"
-                style={{borderWidth: 1, padding: 12}}
+                style={styles.userInput}
                 multiline
             />
 
             <Button
                 title="Continue"
+                color={colours.buttonEdit}
                 onPress={() => router.push({
                     pathname: "/customise",
                     params: {barcodeData: barcode}
                 })}
-                color="#24A0ED"
             />
         </ScrollView>
     );

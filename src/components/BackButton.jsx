@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
 
+import { styles } from '../styles/styles';
+
 // Reusable back button component
 export default function BackButton({onPress}) {
     const goingBack = useRef(false);
@@ -32,7 +34,7 @@ export default function BackButton({onPress}) {
             onPress={handleBack}
             style={{marginBottom: 20, alignSelf: "flex-start"}}
         >
-            <Text style={{fontSize: 18}}>
+            <Text style={[styles.textAsButton, {fontSize: 18}]}>
                 {"◀ Back"}
             </Text>
         </TouchableOpacity>

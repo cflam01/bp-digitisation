@@ -7,6 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import BackButton from '../components/BackButton';
 import { createPass, getPasses, savePasses } from '../utils/passStorage';
 import { parseBCBP } from '../utils/parseBCBP';
+import { colours, styles } from '../styles/styles';
 
 // The pass card creation/editing screen
 export default function Customise() {
@@ -192,7 +193,7 @@ export default function Customise() {
 
     return (
         <ScrollView
-            style={{backgroundColor: "white", marginTop: 16}}
+            style={styles.scrollView}
             contentContainerStyle={{padding: 20}}
         >
             <BackButton onPress={confirmBack} />
@@ -208,7 +209,7 @@ export default function Customise() {
                 placeholder="Airline Code"
                 value={airline2Letter}
                 onChangeText={setAirline2Letter}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Airline Name</Text>
@@ -216,7 +217,7 @@ export default function Customise() {
                 placeholder="Airline Name"
                 value={airlineFull}
                 onChangeText={setAirlineFull}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Flight No.</Text>
@@ -224,7 +225,7 @@ export default function Customise() {
                 placeholder="Flight No."
                 value={flightNo}
                 onChangeText={setFlightNo}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Origin Airport</Text>
@@ -232,7 +233,7 @@ export default function Customise() {
                 placeholder="Origin Airport"
                 value={from}
                 onChangeText={setFrom}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Destination Airport</Text>
@@ -240,7 +241,7 @@ export default function Customise() {
                 placeholder="Destination Airport"
                 value={to}
                 onChangeText={setTo}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Passenger Name</Text>
@@ -248,7 +249,7 @@ export default function Customise() {
                 placeholder="Passenger Name"
                 value={passenger}
                 onChangeText={setPassenger}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Booking Reference</Text>
@@ -256,7 +257,7 @@ export default function Customise() {
                 placeholder="Booking Reference"
                 value={pnr}
                 onChangeText={setPNR}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Date & Time</Text>
@@ -264,7 +265,7 @@ export default function Customise() {
                 placeholder="Date & Time"
                 value={date}
                 onChangeText={setDate}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Cabin Class</Text>
@@ -272,7 +273,7 @@ export default function Customise() {
                 placeholder="Cabin Class"
                 value={cabin}
                 onChangeText={setCabin}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Seat</Text>
@@ -280,7 +281,7 @@ export default function Customise() {
                 placeholder="Seat"
                 value={seat}
                 onChangeText={setSeat}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Gate</Text>
@@ -288,7 +289,7 @@ export default function Customise() {
                 placeholder="Gate"
                 value={gate}
                 onChangeText={setGate}
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             <Text style={{marginBottom: 5}}>Barcode Data</Text>
@@ -297,7 +298,7 @@ export default function Customise() {
                 value={editableBarcodeData}
                 onChangeText={setEditableBarcodeData}
                 multiline
-                style={{borderWidth: 1, padding: 12, marginBottom: 12}}
+                style={styles.userInput}
             />
 
             {/* Allow the user to choose which barcode format should be generated */}
@@ -312,7 +313,7 @@ export default function Customise() {
                             marginRight: 10,
                             borderWidth: 1,
                             borderRadius: 8,
-                            backgroundColor: barcodeType === type ? '#aaaaaa' : 'white'
+                            backgroundColor: barcodeType === type ? colours.greyedOut : colours.background
                         }}
                     >
                         <Text>{type}</Text>
@@ -326,28 +327,14 @@ export default function Customise() {
                 value={notes}
                 onChangeText={setNotes}
                 multiline
-                style={{
-                    borderWidth: 1,
-                    padding: 12,
-                    height: 100,
-                    textAlignVertical: 'top',
-                    marginBottom: 24
-                }}
+                style={styles.userInput}
             />
 
             <TouchableOpacity
                 onPress={save}
-                style={{
-                    backgroundColor: '#24A0ED',
-                    padding: 16,
-                    borderRadius: 10,
-                    alignItems: 'center',
-                    marginBottom: 40
-                }}
+                style={styles.button2}
             >
-                <Text style={{color: 'white', fontWeight: '600'}}>
-                    Save Pass
-                </Text>
+                <Text style={styles.textOnButton}>Save Pass</Text>
             </TouchableOpacity>
         </ScrollView>
     );
