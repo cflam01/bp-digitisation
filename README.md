@@ -1,5 +1,5 @@
 # bp-digitisation
-A prototype mobile app for air travellers that digitises paper boarding passes, made with [React Native](https://reactnative.dev/) utilising [Expo](https://expo.io/).
+A prototype mobile app for air travellers that digitises paper boarding passes, made with [React Native](https://reactnative.dev/) utilising [Expo](https://expo.io/) (SDK 54).
 
 This work was completed as part of [Open University module TM470](https://css2.open.ac.uk/outis/descs/courses/TM470.htm).
 
